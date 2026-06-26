@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Palíndromo</title>
+ 
+</head>
+<body>
+
+  <div class="container">
+    <h1>verificar Palíndromo</h1>
+    <p class="descricao">digita palavras pra saber se ela é um palíndromo.</p>
+
+    <input type="text" id="inputPalavra" placeholder="Ex: arara, radar, ovo..." />
+    <button onclick="verificar()">Verificar</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function verificar() {
+      const input = document.getElementById("inputPalavra").value.trim();
+      const resultado = document.getElementById("resultado");
+
+      if (input === "") {
+        resultado.className = "resultado nao";
+        resultado.textContent = "Por favor, digite uma palavra.";
+        resultado.style.display = "block";
+        return;
+      }
+
+      
+      const palavra = input
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+ 
+      const letras = palavra.split("");
+      const n = letras.length;
+      let palindromo = true;
+
+      for (let i = 0; i < Math.floor(n / 2); i++) {
+        if (letras[i] !== letras[n - 1 - i]) {
+          palindromo = false;
+          break;
+        }
+      }
+
+      resultado.style.display = "block";
+
+      if (palindromo) {
+        resultado.className = "resultado sim";
+        resultado.innerHTML = ` "<span class="palavra-destaque">${input}</span>" É um palíndromo!`;
+      } else {
+        resultado.className = "resultado nao";
+        resultado.innerHTML = `"<span class="palavra-destaque">${input}</span>" NÃO é um palíndromo.`;
+      }
+    }
+
+
+    document.getElementById("inputPalavra").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") verificar();
+    });
+  </script>
+
+</body>
+</html>
